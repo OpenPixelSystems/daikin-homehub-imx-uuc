@@ -166,8 +166,10 @@ fi
 
 if [ -e /exit_scan ]; then
 	echo find one active ncm
-	exec switch_root /mnt /sbin/init
-        exit 1;
+  # drop to binash shell for debug
+  exec /bin/bash
+  exec switch_root /mnt /sbin/init
+  exit 1;
 fi
 
 done
